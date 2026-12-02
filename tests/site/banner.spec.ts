@@ -164,6 +164,16 @@ test.describe("banner wallpaper", () => {
 			resolveBannerState({ ...base, viewport: "mobile", page: "post" })
 				.copyMode,
 		).toBeNull();
+		expect(
+			resolveBannerState({ ...base, page: "post", homeOnly: true }).visible,
+		).toBe(false);
+		expect(
+			resolveBannerState({ ...base, page: "post", homeOnly: true })
+				.contentLayout,
+		).toBe("compact");
+		expect(
+			resolveBannerState({ ...base, page: "home", homeOnly: true }).copyMode,
+		).toBe("home");
 	});
 
 	test("server response includes article banner context", async ({

@@ -282,6 +282,7 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		data-banner-top-app-bar="false"
 		data-banner-has-desktop={String(hasDesktopBanner)}
 		data-banner-has-mobile={String(hasMobileBanner)}
+		data-banner-home-only={String(siteConfig.banner.homeOnly === true)}
 	>
 		<ConfigCarrier></ConfigCarrier>
 		{umamiOptions?.shareUrl && <UmamiRuntime />}
@@ -322,8 +323,10 @@ const defaultSchemeStyle = createDefaultSchemeStyle();
 		.navbar-hidden { opacity: 0; transform: translateY(-4rem); }
 	}
 	@media (min-width: 1024px) {
-		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"] #main-layout { top: var(--banner-content-top); }
-		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
+		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"]:not([data-banner-home-only="true"]) #main-layout { top: var(--banner-content-top); }
+		html[data-wallpaper-mode="banner"] body[data-banner-has-desktop="true"]:not([data-banner-home-only="true"]) #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
+		html[data-wallpaper-mode="banner"] body[data-banner-home-only="true"][data-current-page="home"][data-banner-has-desktop="true"] #main-layout { top: var(--banner-content-top); }
+		html[data-wallpaper-mode="banner"] body[data-banner-home-only="true"][data-current-page="home"][data-banner-has-desktop="true"] #top-row { height: calc(var(--banner-stage-height) - 4.5rem); }
 	}
 	@media (max-width: 1023.98px) {
 		:root { --banner-stage-height: max(70vh, 28rem); }

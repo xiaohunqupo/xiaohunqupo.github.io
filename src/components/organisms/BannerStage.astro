@@ -20,8 +20,15 @@ const normalizedDescription = description.trim();
 const initialSupportingText =
 	normalizedDescription !== normalizedTitle ? normalizedDescription : "";
 const initialDate = date.trim();
+const homeOnly = siteConfig.banner.homeOnly === true;
 const initialCopyMode =
-	page === "home" ? "home" : page && normalizedTitle ? "context" : "none";
+	homeOnly && page !== "home"
+		? "none"
+		: page === "home"
+			? "home"
+			: page && normalizedTitle
+				? "context"
+				: "none";
 const initialLabel =
 	initialCopyMode === "context"
 		? normalizedTitle
@@ -175,6 +182,8 @@ const initialMobileBanner = page === "home";
 <section
 	id="banner-wrapper"
 	class="banner-stage"
+	hidden={homeOnly && page !== "home"}
+	data-home-only={String(homeOnly)}
 	aria-label={initialLabel}
 	data-copy-mode={initialCopyMode}
 	data-context-motion="idle"
@@ -303,6 +312,7 @@ const initialMobileBanner = page === "home";
 	declare global {
 		interface Window {
 			__shironeBannerBound?: boolean;
+			__shironeBannerNavBound?: boolean;
 		}
 	}
 
@@ -922,6 +932,7 @@ const initialMobileBanner = page === "home";
 			imageCount: images.length,
 			carouselEnabled: stage.dataset.carouselEnabled === "true",
 			reducedMotion: prefersReducedMotion(),
+			homeOnly: stage.dataset.homeOnly === "true",
 		});
 
 		document.body.dataset.currentPage = page || "";
@@ -1009,6 +1020,26 @@ const initialMobileBanner = page === "home";
 			document.addEventListener("swup:page:view", () => {
 				scheduleNavigationSync(true);
 			});
+			// 文档事件在 visit 已结束时不会发出。直接挂 Swup 钩子，离开首页后才能收起大图。
+			const bindBannerNavigation = () => {
+				const swup = window.swup;
+				if (!swup || window.__shironeBannerNavBound) return;
+				window.__shironeBannerNavBound = true;
+				swup.hooks.on("content:replace", () => scheduleNavigationSync(true));
+				swup.hooks.on("page:view", () => scheduleNavigationSync(true));
+			};
+			bindBannerNavigation();
+			if (!window.__shironeBannerNavBound) {
+				let attempts = 0;
+				const retry = () => {
+					attempts += 1;
+					bindBannerNavigation();
+					if (!window.__shironeBannerNavBound && attempts < 40) {
+						window.setTimeout(retry, 50);
+					}
+				};
+				window.setTimeout(retry, 50);
+			}
 			document.fonts?.ready.then(scheduleContextTitleFit);
 		}
 	}

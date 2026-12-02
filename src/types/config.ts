@@ -30,6 +30,8 @@ export type BannerThemeSource = {
 export type BannerSourceValue = string[] | BannerThemeSource;
 
 export type BannerConfig = {
+	/** 只在首页显示大图。其它页面从顶栏下开始，切换文章时不会被大图顶走。 */
+	homeOnly?: boolean;
 	src: {
 		desktop: BannerSourceValue;
 		mobile: BannerSourceValue;

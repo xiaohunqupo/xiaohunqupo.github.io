@@ -52,6 +52,8 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		allowMotion: true, // 是否允许背景微动效（开启 reduced-motion 时自动静止）
 	},
 	banner: {
+		// 大图只放在首页。文章和其它页面从顶栏下开始，避免一切换就被大图顶回顶部。
+		homeOnly: true,
 		// 推荐将图片放入 src/assets，并填写相对 src 的路径，以启用构建期 AVIF/WebP 响应式优化。
 		// 以 "/" 开头的 public 路径与远程 URL 仍可用，但会保留原图、不生成候选。
 		// desktop 用于 >= 1024px；mobile 仅用于 < 1024px 的首页，手机非首页不显示壁纸。

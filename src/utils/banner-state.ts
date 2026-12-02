@@ -13,6 +13,8 @@ export interface BannerStateInput {
 	imageCount: number;
 	carouselEnabled: boolean;
 	reducedMotion: boolean;
+	/** 只在首页显示大图。缺省时桌面端其它页面仍显示。 */
+	homeOnly?: boolean;
 }
 
 export interface BannerState {
@@ -26,10 +28,11 @@ export interface BannerState {
 
 export function resolveBannerState(input: BannerStateInput): BannerState {
 	const isHome = input.page === "home";
+	const showOnThisPage = input.homeOnly
+		? isHome
+		: input.viewport === "desktop" || isHome;
 	const visible =
-		input.mode === "banner" &&
-		input.imageCount > 0 &&
-		(input.viewport === "desktop" || isHome);
+		input.mode === "banner" && input.imageCount > 0 && showOnThisPage;
 
 	const copyMode: BannerCopyMode = !visible
 		? null
