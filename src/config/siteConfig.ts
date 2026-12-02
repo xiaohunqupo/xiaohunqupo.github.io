@@ -32,7 +32,7 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 	timeZone: "Asia/Shanghai",
 	themeColor: {
 		hue: 220, // 冷青蓝。0 红 / 120 绿 / 220 蓝 / 315 粉紫
-		fixed: false, // Hide the theme color picker for visitors
+		fixed: true, // 隐藏右上角配色按钮，访客不能改主题色
 		// Dynamic Material 3 palette style (TonalSpot/Vibrant/Content/Expressive/Rainbow/FruitSalad/Monochrome/Neutral/Fidelity)
 		style: "tonalSpot",
 		// Design spec version: "2021" (MD3) or "2025" (M3 Expressive)。角色集一致，
