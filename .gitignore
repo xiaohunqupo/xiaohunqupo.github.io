@@ -1,27 +1,79 @@
-*~
-~*
-*.diff
-*.patch
-*.bak
-.DS_Store
-*.swp
-*.swo
-*.log
-*.log.*
+# build output
+dist/
 
-/.vscode/
+# integration cache (esbuild config bundles, plugin-mode font subsets)
+.shirones/
 
+# Scratch directories the packaging pipeline creates when it transpiles the
+# theme's TypeScript generators. They should never survive a run; the pattern
+# is here so that an aborted one cannot reach a commit.
+.shirones-ts-*/
+
+# content repository working copy, provenance, and safe cleanup backups
+.content-src/
+.content-backup/
+content.lock.json
+Shirone-Content/
+
+# generated types
+.astro/
+
+# dependencies
 node_modules/
-.sass-cache/
 
-/.bundle/
-/vendor/bundle
-*.gem
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-yarn.lock
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+.vercel
+
 package-lock.json
-Gemfile.lock
+bun.lockb
+yarn.lock
 
-_site/
-.jekyll-metadata
-.jekyll-cache/
+# ide
+.idea
+
+# generated font subsets
+src/assets/fonts/.subset/
+
+# left behind by versions that wrote the icon collection to disk
+src/generated/local-icon-collections.ts
+*.iml
+
+# anime snapshot data & downloaded covers
+src/data/anime-snapshots/*.json
+public/assets/anime/covers/*
+!public/assets/anime/covers/.gitkeep
+
+# generated responsive moment thumbnails
+public/assets/moments/thumbnails/*
+!public/assets/moments/thumbnails/.gitkeep
+
+# local tooling artifacts
+.zcode/
+.codex-*.log
+research/
+
+# playwright
+.playwright-cli/
+test-results/
+playwright-report/
+tests/site/visual.spec.ts-snapshots/
+
+# Lighthouse local reports
+artifacts/lighthouse/*
+!artifacts/lighthouse/.gitkeep
+.lighthouseci/
+
+# generated AI skills plugin packages
+artifacts/shirone-ai-*
