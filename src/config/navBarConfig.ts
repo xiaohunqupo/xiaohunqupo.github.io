@@ -149,7 +149,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				{
 					name: i18n(I18nKey.svg3dxPage),
 					url: "/tools/svg3dx/",
-					icon: "material-symbols:view-in-ar-outline-rounded",
+					icon: "/assets/svg3dx/logo-nav.png",
 					pageKey: "svg3dx",
 				},
 			],

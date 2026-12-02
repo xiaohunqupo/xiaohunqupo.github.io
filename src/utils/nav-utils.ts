@@ -96,3 +96,13 @@ export function resolvePageKey(
 	if (pathname === "/about") return "about";
 	return "";
 }
+
+/** 以站点路径或网址给出的导航图标是图片，其余是图标名。 */
+export function isNavImageIcon(icon: string | undefined): boolean {
+	if (!icon) return false;
+	return (
+		icon.startsWith("/") ||
+		icon.startsWith("http://") ||
+		icon.startsWith("https://")
+	);
+}

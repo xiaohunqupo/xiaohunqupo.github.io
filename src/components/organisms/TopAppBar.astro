@@ -9,7 +9,11 @@ import IconButton from "@components/atoms/action/IconButton.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
-import { resolveNavBarLinks, resolvePageKey } from "@utils/nav-utils";
+import {
+	isNavImageIcon,
+	resolveNavBarLinks,
+	resolvePageKey,
+} from "@utils/nav-utils";
 import { url } from "@utils/url-utils";
 import { siteConfig } from "@/config";
 import { navBarConfig } from "@/config/navBarConfig";
@@ -78,7 +82,7 @@ function isActive(link: (typeof links)[number]): boolean {
 							{link.children.map((child) => {
 								const childHref = child.external ? child.url : hrefFor(child.url);
 							return <a href={childHref} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} role="menuitem" data-nav-key={child.pageKey ?? ""} class="top-app-bar__submenu-item">
-									{child.icon && <Icon icon={child.icon} class="text-[1.2rem]"></Icon>}{child.name}{child.external && <Icon icon="material-symbols:arrow-outward-rounded" class="ml-auto text-[0.875rem]"></Icon>}
+									{child.icon && (isNavImageIcon(child.icon) ? <img src={url(child.icon)} alt="" class="top-app-bar__submenu-logo" /> : <Icon icon={child.icon} class="text-[1.2rem]" />)}{child.name}{child.external && <Icon icon="material-symbols:arrow-outward-rounded" class="ml-auto text-[0.875rem]"></Icon>}
 								</a>;
 							})}
 						</div>}
@@ -354,5 +358,11 @@ document.addEventListener('swup:content:replace', bindSearchTriggers);
 
 	.top-app-bar__submenu-item.top-app-bar__nav-link--active::after {
 		display: none;
+	}
+
+	.top-app-bar__submenu-logo {
+		height: 1.25rem;
+		width: 1.25rem;
+		object-fit: contain;
 	}
 </style>

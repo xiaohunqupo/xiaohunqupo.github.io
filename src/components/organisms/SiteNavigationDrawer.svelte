@@ -9,7 +9,11 @@
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import Icon from "@iconify/svelte";
-import { resolveNavBarLinks, resolvePageKey } from "@utils/nav-utils";
+import {
+	isNavImageIcon,
+	resolveNavBarLinks,
+	resolvePageKey,
+} from "@utils/nav-utils";
 import { url } from "@utils/url-utils";
 import { onMount, tick } from "svelte";
 import { siteConfig } from "@/config";
@@ -135,6 +139,13 @@ let drawerEl: HTMLElement | undefined = $state();
 	class="site-drawer"
 	class:site-drawer--open={open}
 >
+	{#snippet navIcon(icon: string)}
+		{#if isNavImageIcon(icon)}
+			<img class="site-drawer__item-logo" src={url(icon)} alt="" />
+		{:else}
+			<Icon icon={icon} />
+		{/if}
+	{/snippet}
 	<div class="site-drawer__scrim" aria-hidden="true" onclick={closeDrawer}></div>
 	<div
 		bind:this={drawerEl}
@@ -153,7 +164,7 @@ let drawerEl: HTMLElement | undefined = $state();
 				{#if item.children}
 					<div class="site-drawer__group">
 						<button type="button" class="site-drawer__group-head" class:site-drawer__item--active={item.children.some((child) => activePrimary === child.value)} onclick={() => toggleGroup(item.value)} aria-expanded={openGroups[item.value] ?? false}>
-							{#if item.icon}<span class="site-drawer__group-icon" aria-hidden="true"><Icon icon={item.icon} /></span>{/if}
+							{#if item.icon}<span class="site-drawer__group-icon" aria-hidden="true">{@render navIcon(item.icon)}</span>{/if}
 							<span class="site-drawer__group-label">{item.label}</span>
 							<Icon class={openGroups[item.value] ? "site-drawer__group-arrow site-drawer__group-arrow--open" : "site-drawer__group-arrow"} icon="material-symbols:keyboard-arrow-down" />
 						</button>
@@ -161,7 +172,7 @@ let drawerEl: HTMLElement | undefined = $state();
 							<div class="site-drawer__group-body">
 								{#each item.children as child (child.value)}
 									<a href={child.href} class="site-drawer__item site-drawer__item--child" class:site-drawer__item--active={activePrimary === child.value} aria-current={activePrimary === child.value ? "page" : undefined} target={child.external ? "_blank" : undefined} rel={child.external ? "noopener noreferrer" : undefined} onclick={handleNavClick}>
-										{#if child.icon}<span class="site-drawer__item-icon" aria-hidden="true"><Icon icon={child.icon} /></span>{/if}
+										{#if child.icon}<span class="site-drawer__item-icon" aria-hidden="true">{@render navIcon(child.icon)}</span>{/if}
 										<span class="site-drawer__item-label">{child.label}</span>
 									</a>
 								{/each}
@@ -170,7 +181,7 @@ let drawerEl: HTMLElement | undefined = $state();
 					</div>
 				{:else if item.href}
 					<a href={item.href} class="site-drawer__item" class:site-drawer__item--active={activePrimary === item.value} aria-current={activePrimary === item.value ? "page" : undefined} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined} onclick={handleNavClick}>
-						{#if item.icon}<span class="site-drawer__item-icon" aria-hidden="true"><Icon icon={item.icon} /></span>{/if}
+						{#if item.icon}<span class="site-drawer__item-icon" aria-hidden="true">{@render navIcon(item.icon)}</span>{/if}
 						<span class="site-drawer__item-label">{item.label}</span>
 					</a>
 				{/if}
@@ -281,6 +292,11 @@ let drawerEl: HTMLElement | undefined = $state();
 		> :global(svg)
 			width: 1.5rem
 			height: 1.5rem
+
+	&__item-logo
+		height: 1.5rem
+		width: 1.5rem
+		object-fit: contain
 
 	&__item--active &__item-icon
 		color: var(--on-secondary-container)

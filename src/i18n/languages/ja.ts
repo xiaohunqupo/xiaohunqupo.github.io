@@ -75,7 +75,7 @@ export const ja: Translation = {
 	[Key.skillLevelExpert]: "エキスパート",
 
 	[Key.tools]: "ツール",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"SVG の上に三次元のレシピを足した、開かれたパラメトリック形式です。",
 	[Key.projects]: "プロジェクト",

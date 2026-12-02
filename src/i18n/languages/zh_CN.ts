@@ -70,7 +70,7 @@ export const zh_CN: Translation = {
 	[Key.skillLevelExpert]: "精通",
 
 	[Key.tools]: "工具",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]: "开放的参数化三维格式，在 SVG 上加一层三维配方。",
 	[Key.projects]: "项目",
 	[Key.projectsBanner]: "持续打磨的作品、实验与系统。",

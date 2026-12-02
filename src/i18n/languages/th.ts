@@ -70,7 +70,7 @@ export const th: Translation = {
 	[Key.skillLevelExpert]: "เชี่ยวชาญ",
 
 	[Key.tools]: "เครื่องมือ",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]: "รูปแบบ 3 มิติเชิงพารามิเตอร์แบบเปิด โดยเพิ่มสูตรบน SVG",
 	[Key.projects]: "โปรเจกต์",
 	[Key.projectsBanner]: "ผลงาน การทดลอง และระบบที่คัดสรรและสร้างขึ้นให้ใช้งานได้ยาวนาน",

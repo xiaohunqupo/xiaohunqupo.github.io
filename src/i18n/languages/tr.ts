@@ -74,7 +74,7 @@ export const tr: Translation = {
 	[Key.skillLevelExpert]: "Uzman",
 
 	[Key.tools]: "Araçlar",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Açık parametrik bir 3B biçim: SVG üzerine bir tarif katmanı.",
 	[Key.projects]: "Projeler",

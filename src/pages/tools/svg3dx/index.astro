@@ -1,0 +1,63 @@
+---
+/** 工具页：顶栏下保留页面布局，布局里嵌一块 svg3dx-studio。 */
+
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import NavOnlyLayout from "@layouts/NavOnlyLayout.astro";
+import { url } from "@utils/url-utils";
+import { siteConfig } from "@/config/siteConfig";
+
+const title = i18n(I18nKey.svg3dxPage);
+const note = i18n(I18nKey.svg3dxSummary);
+const siteBase = (siteConfig.base ?? "/").replace(/\/$/, "");
+const studioBase = `${siteBase}/tools/svg3dx/`;
+const studioLogo = url("/assets/svg3dx/logo-nav.png");
+---
+
+<NavOnlyLayout title={title} description={note} page="svg3dx">
+	<div class="studio-frame">
+		<div
+			id="svg3dx-studio-root"
+			class="studio-host"
+			data-no-swup
+			data-studio-base={studioBase}
+			data-studio-logo={studioLogo}
+		></div>
+	</div>
+</NavOnlyLayout>
+
+<script>
+	import { mountSvg3dxStudio } from "./mount";
+
+	const root = document.getElementById("svg3dx-studio-root");
+	if (root) mountSvg3dxStudio(root);
+</script>
+
+<style>
+	.studio-frame {
+		height: calc(100dvh - 6rem);
+		min-height: 32rem;
+		overflow: hidden;
+		border-radius: var(--shape-corner-l);
+		background: var(--card-bg);
+		color: var(--on-surface);
+	}
+
+	.studio-host,
+	.studio-host > * {
+		height: 100%;
+		min-height: 0;
+	}
+</style>
+
+<style is:global>
+	/* 库的样式表会给 html/body 铺纯色并锁死高度。页面底色留在 html 上，卡片外面还能看见。 */
+	html:has(.studio-host) {
+		background: var(--page-bg);
+	}
+
+	body:has(.studio-host) {
+		height: auto;
+		background: transparent;
+	}
+</style>

@@ -74,7 +74,7 @@ export const ko: Translation = {
 	[Key.skillLevelExpert]: "전문가",
 
 	[Key.tools]: "도구",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"SVG 위에 3차원 레시피를 더한 열린 파라메트릭 형식입니다.",
 	[Key.projects]: "프로젝트",

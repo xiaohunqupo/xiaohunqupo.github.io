@@ -75,7 +75,7 @@ export const vi: Translation = {
 	[Key.skillLevelExpert]: "Chuyên gia",
 
 	[Key.tools]: "Công cụ",
-	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Định dạng 3D tham số mở: thêm một lớp công thức lên SVG.",
 	[Key.projects]: "Dự án",

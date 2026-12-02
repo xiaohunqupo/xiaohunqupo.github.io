@@ -430,6 +430,12 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 							__SHIRONES_MARKDOWN_DIGEST__: JSON.stringify(
 								plugins.markdown.digest,
 							),
+							// svg3dx-studio mounts Vue on one page. These are Vue's
+							// own defaults; spelling them out removes the esm-bundler
+							// warning and lets production drop the unused branches.
+							__VUE_OPTIONS_API__: "true",
+							__VUE_PROD_DEVTOOLS__: "false",
+							__VUE_PROD_HYDRATION_MISMATCH_DETAILS__: "false",
 						},
 						resolve: {
 							alias: createAliases(paths),
