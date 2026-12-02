@@ -69,6 +69,10 @@ enum I18nKey {
 	skillLevelAdvanced = "skillLevelAdvanced",
 	skillLevelExpert = "skillLevelExpert",
 
+	tools = "tools",
+	svg3dxPage = "svg3dxPage",
+	svg3dxSummary = "svg3dxSummary",
+
 	projects = "projects",
 	projectsBanner = "projectsBanner",
 	projectsCounts = "projectsCounts",

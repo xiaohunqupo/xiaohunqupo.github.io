@@ -17,6 +17,10 @@ test("resolvePageKey handles root deployment", () => {
 	);
 	assert.equal(resolvePageKey(new URL("https://example.com/games/")), "games");
 	assert.equal(
+		resolvePageKey(new URL("https://example.com/tools/svg3dx/")),
+		"svg3dx",
+	);
+	assert.equal(
 		resolvePageKey(new URL("https://example.com/albums/AcgExample/")),
 		"albums",
 	);

@@ -142,6 +142,18 @@ const defaultNavBarConfig: NavBarConfig = {
 		LinkPresets.Home,
 		LinkPresets.Archive,
 		LinkPresets.Projects,
+		{
+			name: i18n(I18nKey.tools),
+			icon: "material-symbols:construction-rounded",
+			children: [
+				{
+					name: i18n(I18nKey.svg3dxPage),
+					url: "/tools/svg3dx/",
+					icon: "material-symbols:view-in-ar-outline-rounded",
+					pageKey: "svg3dx",
+				},
+			],
+		},
 		LinkPresets.About,
 		LinkPresets.GitHub,
 	],

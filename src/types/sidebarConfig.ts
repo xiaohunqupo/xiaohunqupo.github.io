@@ -36,6 +36,7 @@ export type SidebarPage =
 	| "compass" // 站点罗盘
 	| "skills" // 技能
 	| "projects" // 项目
+	| "svg3dx" // 工具：只保留顶部导航的站内页面
 	| "devices" // 设备展示
 	| "games" // 游戏展示
 	| "timeline" // 时间线

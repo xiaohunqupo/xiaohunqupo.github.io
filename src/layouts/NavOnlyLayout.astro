@@ -1,0 +1,35 @@
+---
+/**
+ * 只要顶栏的页面外壳。
+ * 不放横幅、侧栏、分类条和页脚，内容从顶栏下面铺满视口。
+ * 故意不输出 #toc：Swup 的容器是 main + #toc，缺一个就会整页跳转，
+ * 这样从博客页进来时，横幅和侧栏不会留在这页上。
+ */
+import SiteNavigationDrawer from "@components/organisms/SiteNavigationDrawer.svelte";
+import TopAppBar from "@components/organisms/TopAppBar.astro";
+import type { SidebarPage } from "@/types/sidebarConfig";
+import Layout from "./Layout.astro";
+
+interface Props {
+	title?: string;
+	description?: string;
+	page?: SidebarPage;
+}
+
+const { title, description, page } = Astro.props;
+---
+
+<Layout title={title} description={description} page={page}>
+	<TopAppBar />
+	<SiteNavigationDrawer client:load />
+	<main id="swup-container" class="nav-only" data-current-page={page}>
+		<slot />
+	</main>
+</Layout>
+
+<style>
+	.nav-only {
+		min-height: 100dvh;
+		padding: 4rem 1rem 1rem;
+	}
+</style>

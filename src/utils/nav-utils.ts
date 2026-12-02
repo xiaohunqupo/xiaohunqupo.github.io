@@ -85,6 +85,7 @@ export function resolvePageKey(
 	if (pathname === "/compass") return "compass";
 	if (pathname === "/skills") return "skills";
 	if (pathname === "/projects") return "projects";
+	if (pathname === "/tools/svg3dx") return "svg3dx";
 	if (pathname === "/devices") return "devices";
 	if (pathname === "/games") return "games";
 	if (pathname === "/timeline") return "timeline";

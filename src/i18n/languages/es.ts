@@ -73,6 +73,10 @@ export const es: Translation = {
 	[Key.skillLevelAdvanced]: "Avanzado",
 	[Key.skillLevelExpert]: "Experto",
 
+	[Key.tools]: "Herramientas",
+	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxSummary]:
+		"Un formato 3D paramétrico abierto: una receta sobre SVG.",
 	[Key.projects]: "Proyectos",
 	[Key.projectsBanner]:
 		"Trabajos, experimentos y sistemas seleccionados para perdurar.",

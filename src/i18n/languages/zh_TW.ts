@@ -69,6 +69,9 @@ export const zh_TW: Translation = {
 	[Key.skillLevelAdvanced]: "熟練",
 	[Key.skillLevelExpert]: "精通",
 
+	[Key.tools]: "工具",
+	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxSummary]: "開放的參數化三維格式，在 SVG 上加一層三維配方。",
 	[Key.projects]: "專案",
 	[Key.projectsBanner]: "持續打磨的作品、實驗與系統。",
 	[Key.projectsCounts]: "個專案",

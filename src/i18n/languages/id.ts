@@ -74,6 +74,10 @@ export const id: Translation = {
 	[Key.skillLevelAdvanced]: "Mahir",
 	[Key.skillLevelExpert]: "Ahli",
 
+	[Key.tools]: "Alat",
+	[Key.svg3dxPage]: "svg3dx",
+	[Key.svg3dxSummary]:
+		"Format 3D parametrik yang terbuka: satu lapisan resep di atas SVG.",
 	[Key.projects]: "Proyek",
 	[Key.projectsBanner]:
 		"Karya pilihan, eksperimen, dan sistem yang dibangun untuk bertahan lama.",
