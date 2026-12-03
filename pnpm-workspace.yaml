@@ -42,8 +42,11 @@ minimumReleaseAge: 1440
 #   @parcel/watcher  compiles a native binding
 #   sharp            supports Astro's image service and thumbnail generation
 #   swup             postinstall step of the scroll plugin's dependency
+#   @scarf/scarf     telemetry for a transitive dependency; its install script
+#                    must be listed or pnpm 11 exits with ERR_PNPM_IGNORED_BUILDS
 allowBuilds:
   "@parcel/watcher": true
+  "@scarf/scarf": false
   esbuild: true
   sharp: true
   swup: true
