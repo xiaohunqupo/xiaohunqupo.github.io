@@ -149,7 +149,7 @@ const defaultNavBarConfig: NavBarConfig = {
 				{
 					name: i18n(I18nKey.svg3dxPage),
 					url: "/tools/svg3dx/",
-					icon: "/assets/svg3dx/logo-nav.png",
+					icon: "/assets/tututool/icon-nav.png",
 					pageKey: "svg3dx",
 				},
 			],
