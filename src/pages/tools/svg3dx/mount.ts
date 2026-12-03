@@ -35,7 +35,7 @@ function editProps(route: RouteLocationNormalizedLoadedGeneric) {
 	};
 }
 
-/** 库构建时把 /logo-nav.png 收成了空地址，这里补上图图兔的小图标。 */
+/** 库构建时把 /logo-nav.png 收成了空地址，这里补上官方仓库里的同一张图。 */
 function fillStudioLogo(root: HTMLElement, logo: string): void {
 	if (!logo) return;
 	for (const img of root.querySelectorAll<HTMLImageElement>("img.logo")) {
