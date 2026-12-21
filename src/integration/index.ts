@@ -481,7 +481,11 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 							// Vite log a warning for every one of them on every build.
 							include: prebundleCandidates(paths, prebundleSpecifiers, command),
 							// Package mode only — see `prebundleExclude`.
-							exclude: prebundleExclude(paths),
+							// svg3dx-ffi-wasm is wasm-bindgen output: the generated start
+							// reads the wasm exports that `__wbg_set_wasm` installs. Vite's
+							// dependency optimizer inlines that module and runs start first,
+							// so the tool page lists files and never creates a canvas.
+							exclude: [...prebundleExclude(paths), "svg3dx-ffi-wasm"],
 						},
 						// `viteBuildShared` deliberately omits any console-stripping
 						// config: stripping console.log from a user's own code in
