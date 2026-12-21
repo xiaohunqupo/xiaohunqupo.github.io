@@ -116,8 +116,9 @@ export const siteConfig: SiteConfig = withUserConfig("site", {
 		style: "dual",
 	},
 	favicon: [
-		// 浏览器标签页图标，路径相对于 public 目录。
-		{ src: "/logo/icon.webp" },
+		// 浏览器标签页图标，路径相对于 public 目录。沿用换主题前的水彩字母 D。
+		{ src: "/favicon/favicon-32x32.png", sizes: "32x32" },
+		{ src: "/favicon/favicon-16x16.png", sizes: "16x16" },
 	],
 });
 
