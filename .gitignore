@@ -36,6 +36,11 @@ pnpm-debug.log*
 
 .vercel
 
+# Cloudflare Wrangler local state
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+
 package-lock.json
 bun.lockb
 yarn.lock
