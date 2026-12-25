@@ -59,6 +59,10 @@ import {
 import { shironesOverlay } from "./vite/overlay.ts";
 import { shironesSsrNodeShims } from "./vite/ssr-node-shims.ts";
 import { shironesThumbnailsRegeneration } from "./vite/thumbnails/regeneration.ts";
+import {
+	copyTututoolAssets,
+	shironesTututoolAssets,
+} from "./vite/tututool-assets.ts";
 
 export type {
 	ShironesFontOptions,
@@ -470,6 +474,7 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 								...plugins.iconSources,
 							]),
 							shironesThumbnailsRegeneration(paths),
+							shironesTututoolAssets(paths),
 							shironesSsrNodeShims(),
 							createMusicSidebarPlugin(paths, musicEnabled),
 							(await import("@tailwindcss/vite")).default(),
@@ -590,6 +595,14 @@ export function shirones(options: ShironesOptions = {}): AstroIntegration {
 			"astro:build:done": async ({ dir, logger }) => {
 				// Before the plugin scripts and the search index, so both see
 				// the output as it will be deployed.
+				const copiedTututool = await copyTututoolAssets(
+					paths.projectRoot,
+					join(fileURLToPath(dir), "assets", "tututool"),
+				);
+				if (copiedTututool) {
+					logger.info("tututool: published OCR and PDF runtime files");
+				}
+
 				if (mermaidVendor) {
 					const count = await copyMermaidVendor(
 						mermaidVendor,

@@ -78,6 +78,10 @@ export const vi: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Định dạng 3D tham số mở: thêm một lớp công thức lên SVG.",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"Xem trước, chỉnh sửa và chuyển đổi ảnh ngay trên trình duyệt.",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "Dự án",
 	[Key.projectsBanner]:
 		"Những sản phẩm, thử nghiệm và hệ thống được chọn lọc để sử dụng bền lâu.",

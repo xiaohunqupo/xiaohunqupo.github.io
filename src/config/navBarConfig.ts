@@ -152,6 +152,12 @@ const defaultNavBarConfig: NavBarConfig = {
 					icon: "/assets/svg3dx/logo-nav.png",
 					pageKey: "svg3dx",
 				},
+				{
+					name: i18n(I18nKey.tututoolPage),
+					url: "/tools/tututool/",
+					icon: "/assets/tututool/logo-nav.png",
+					pageKey: "tututool",
+				},
 			],
 		},
 		LinkPresets.About,

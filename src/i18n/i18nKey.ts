@@ -72,6 +72,9 @@ enum I18nKey {
 	tools = "tools",
 	svg3dxPage = "svg3dxPage",
 	svg3dxSummary = "svg3dxSummary",
+	tututoolPage = "tututoolPage",
+	tututoolSummary = "tututoolSummary",
+	tututoolBrand = "tututoolBrand",
 
 	projects = "projects",
 	projectsBanner = "projectsBanner",

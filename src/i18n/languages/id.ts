@@ -78,6 +78,10 @@ export const id: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Format 3D parametrik yang terbuka: satu lapisan resep di atas SVG.",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"Pratinjau, sunting, dan konversi gambar yang berjalan di peramban.",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "Proyek",
 	[Key.projectsBanner]:
 		"Karya pilihan, eksperimen, dan sistem yang dibangun untuk bertahan lama.",

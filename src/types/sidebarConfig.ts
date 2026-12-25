@@ -37,6 +37,7 @@ export type SidebarPage =
 	| "skills" // 技能
 	| "projects" // 项目
 	| "svg3dx" // 工具：只保留顶部导航的站内页面
+	| "tututool" // 工具：只保留顶部导航的站内页面
 	| "devices" // 设备展示
 	| "games" // 游戏展示
 	| "timeline" // 时间线

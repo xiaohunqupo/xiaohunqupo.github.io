@@ -77,6 +77,10 @@ export const tr: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Açık parametrik bir 3B biçim: SVG üzerine bir tarif katmanı.",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"Yalnızca tarayıcıda çalışan görsel önizleme, düzenleme ve biçim dönüştürme.",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "Projeler",
 	[Key.projectsBanner]:
 		"Uzun ömürlü olacak şekilde geliştirilen seçilmiş işler, deneyler ve sistemler.",

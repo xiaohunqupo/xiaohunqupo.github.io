@@ -31,6 +31,11 @@ packages:
 # upgrade silently changes which versions install.
 minimumReleaseAge: 1440
 
+# tututool 0.3.0 is the author's own embeddable tool and was published today.
+# Pin the exemption to that version so later releases still wait out the age gate.
+minimumReleaseAgeExclude:
+  - tututool@0.3.0
+
 # Build-script approval, split across the two key names because the setting moved
 # between pnpm majors: `allowBuilds` is pnpm 11, `onlyBuiltDependencies` is
 # pnpm 10 and earlier. Both are present so a single checkout installs on either.
@@ -44,12 +49,17 @@ minimumReleaseAge: 1440
 #   swup             postinstall step of the scroll plugin's dependency
 #   @scarf/scarf     telemetry for a transitive dependency; its install script
 #                    must be listed or pnpm 11 exits with ERR_PNPM_IGNORED_BUILDS
+#   tesseract.js     donation banner postinstall; tututool ships its own workers
+#   canvas           native Node canvas pulled in transitively; the site never
+#                    loads that binary, and compiling it would add a toolchain
 allowBuilds:
   "@parcel/watcher": true
   "@scarf/scarf": false
+  canvas: false
   esbuild: true
   sharp: true
   swup: true
+  tesseract.js: false
 onlyBuiltDependencies:
   - "@parcel/watcher"
   - esbuild

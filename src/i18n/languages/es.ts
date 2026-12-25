@@ -77,6 +77,10 @@ export const es: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"Un formato 3D paramétrico abierto: una receta sobre SVG.",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"Vista previa, edición y conversión de imágenes solo en el navegador.",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "Proyectos",
 	[Key.projectsBanner]:
 		"Trabajos, experimentos y sistemas seleccionados para perdurar.",

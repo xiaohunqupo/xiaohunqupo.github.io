@@ -77,6 +77,10 @@ export const ko: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"SVG 위에 3차원 레시피를 더한 열린 파라메트릭 형식입니다.",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"브라우저에서 바로 쓰는 이미지 미리보기, 편집, 형식 변환입니다.",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "프로젝트",
 	[Key.projectsBanner]: "오래 사용할 수 있도록 만든 작업, 실험, 시스템입니다.",
 	[Key.projectsCounts]: "개 프로젝트",

@@ -78,6 +78,10 @@ export const ja: Translation = {
 	[Key.svg3dxPage]: "svg3dx studio",
 	[Key.svg3dxSummary]:
 		"SVG の上に三次元のレシピを足した、開かれたパラメトリック形式です。",
+	[Key.tututoolPage]: "tututool",
+	[Key.tututoolSummary]:
+		"ブラウザだけで動く画像のプレビュー、編集、形式変換です。",
+	[Key.tututoolBrand]: "tututool",
 	[Key.projects]: "プロジェクト",
 	[Key.projectsBanner]: "長く使えるように作った作品、実験、システム。",
 	[Key.projectsCounts]: "件のプロジェクト",

@@ -82,3 +82,9 @@ artifacts/lighthouse/*
 
 # generated AI skills plugin packages
 artifacts/shirone-ai-*
+
+# leftover tututool OCR / PDF copies; runtime files are served from the package
+public/assets/tututool/fonts/
+public/assets/tututool/tessdata/
+public/assets/tututool/tesseract/
+public/assets/tututool/.copied-from
