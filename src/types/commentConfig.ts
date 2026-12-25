@@ -63,9 +63,7 @@ export interface WalineLocaleConfig {
 
 /** Waline 3.x 支持 HTTP(S) 或协议相对地址的表情预设。 */
 export type WalineEmojiPresets =
-	| `http://${string}`
-	| `https://${string}`
-	| `//${string}`;
+	`http://${string}` | `https://${string}` | `//${string}`;
 
 /** 自定义表情选项卡，与 WalineEmojiPresets 可在 emoji 数组中混用。 */
 export interface WalineEmojiInfo {

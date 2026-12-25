@@ -1,12 +1,7 @@
 import { prefersReducedMotion } from "./motion";
 
 export type BannerAnimationPreset =
-	| "ken-burns"
-	| "zoom-in"
-	| "zoom-out"
-	| "pan-left"
-	| "pan-right"
-	| "none";
+	"ken-burns" | "zoom-in" | "zoom-out" | "pan-left" | "pan-right" | "none";
 
 export interface KeyframePair {
 	from: string;

@@ -62,10 +62,7 @@ export interface FabHomeConfig extends BaseFabItemConfig {
 
 /** 判别联合类型：FAB 项配置集 */
 export type FabItemConfig =
-	| FabTopConfig
-	| FabTocConfig
-	| FabCommentConfig
-	| FabHomeConfig;
+	FabTopConfig | FabTocConfig | FabCommentConfig | FabHomeConfig;
 
 /**
  * FAB 导航系统全局总配置

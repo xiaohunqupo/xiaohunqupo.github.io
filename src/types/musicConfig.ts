@@ -13,12 +13,7 @@ export type MusicErrorCode =
 	| "invalid-track";
 
 export type MusicStatus =
-	| "idle"
-	| "loading"
-	| "ready"
-	| "playing"
-	| "paused"
-	| "error";
+	"idle" | "loading" | "ready" | "playing" | "paused" | "error";
 
 export interface TrackDescriptor {
 	readonly id: string;

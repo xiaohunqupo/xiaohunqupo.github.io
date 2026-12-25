@@ -181,5 +181,4 @@ export interface ShironesPlugin {
 
 /** A bare `setup` function is accepted in place of the object. */
 export type ShironesPluginModule =
-	| ShironesPlugin
-	| ((api: ShironesPluginApi) => void | Promise<void>);
+	ShironesPlugin | ((api: ShironesPluginApi) => void | Promise<void>);
