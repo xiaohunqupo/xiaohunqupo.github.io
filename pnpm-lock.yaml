@@ -182,10 +182,10 @@ importers:
         version: 5.63.0
       svg3dx-studio:
         specifier: ^0.2.24
-        version: 0.2.24(125b7b098ac9589ec87f488d523599ba)
+        version: 0.2.24(a7bcdbf7703ff9e07b3c1083dfd93bbf)
       svg3dx-viewer:
         specifier: ^0.2.25
-        version: 0.2.25(three@0.187.0)
+        version: 0.2.25(three@0.188.0)
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -196,8 +196,8 @@ importers:
         specifier: ^1.21.1
         version: 1.21.1(vue@3.5.48(typescript@6.0.3))
       three:
-        specifier: 0.187.0
-        version: 0.187.0
+        specifier: 0.188.0
+        version: 0.188.0
       tututool:
         specifier: ^0.3.0
         version: 0.3.0(@lucide/vue@1.96.0(vue@3.5.48(typescript@6.0.3)))(bare-buffer@3.7.4)(fabric@7.4.0(supports-color@8.1.1))(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3)))(tdesign-icons-vue-next@0.4.12(vue@3.5.48(typescript@6.0.3)))(tdesign-vue-next@1.21.1(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
@@ -7736,8 +7736,8 @@ packages:
     peerDependencies:
       three: '>= 0.159.0'
 
-  three@0.187.0:
-    resolution: {integrity: sha512-Qiu7R+Cmh8CstZsY1uJOSWnVlfo7ZtNLV7mF8Jltk3LB3AtDu9cRZlcnRKkAk8Y4z6KKw35z7Y7Urd7jWY8etA==}
+  three@0.188.0:
+    resolution: {integrity: sha512-GaivmqgAanchd5Jcw3qV2BY6HwWjkJsYDIuG7MHFNAiVFqrJJjgUtZR+wfCNNIfoWb7pFGcI5nywzfeyvCamYg==}
 
   through@2.3.8:
     resolution: {integrity: sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==}
@@ -17624,7 +17624,7 @@ snapshots:
 
   svg3dx-ffi-wasm@0.2.15: {}
 
-  svg3dx-studio@0.2.24(125b7b098ac9589ec87f488d523599ba):
+  svg3dx-studio@0.2.24(a7bcdbf7703ff9e07b3c1083dfd93bbf):
     dependencies:
       '@ai-sdk/openai-compatible': 2.0.96(zod@3.25.76)
       '@codemirror/autocomplete': 6.20.4
@@ -17645,10 +17645,10 @@ snapshots:
       pinia: 4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3))
       prettier: 3.10.3
       svg3dx-ffi-wasm: 0.2.15
-      svg3dx-viewer: 0.2.25(three@0.187.0)
+      svg3dx-viewer: 0.2.25(three@0.188.0)
       tdesign-icons-vue-next: 0.4.12(vue@3.5.48(typescript@6.0.3))
       tdesign-vue-next: 1.21.1(vue@3.5.48(typescript@6.0.3))
-      three: 0.187.0
+      three: 0.188.0
       vue: 3.5.48(typescript@6.0.3)
       vue-router: 5.7.6(@vue/compiler-sfc@3.5.48)(esbuild@0.28.2)(pinia@4.1.1(@vue/devtools-api@8.2.1)(typescript@6.0.3)(vue@3.5.48(typescript@6.0.3)))(rolldown@1.5.1)(rollup@2.80.0)(vite@8.4.5(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.80.4)(stylus@0.64.0(supports-color@7.2.0))(terser@5.51.2)(yaml@2.9.1))(vue@3.5.48(typescript@6.0.3))
       zod: 3.25.76
@@ -17684,12 +17684,12 @@ snapshots:
       - typescript
       - utf-8-validate
 
-  svg3dx-viewer@0.2.25(three@0.187.0):
+  svg3dx-viewer@0.2.25(three@0.188.0):
     dependencies:
       svg3dx-ffi-wasm: 0.2.15
-      three: 0.187.0
-      three-bvh-csg: 0.0.19(three-mesh-bvh@0.10.1(three@0.187.0))(three@0.187.0)
-      three-mesh-bvh: 0.10.1(three@0.187.0)
+      three: 0.188.0
+      three-bvh-csg: 0.0.19(three-mesh-bvh@0.10.1(three@0.188.0))(three@0.188.0)
+      three-mesh-bvh: 0.10.1(three@0.188.0)
 
   svgo@2.8.4:
     dependencies:
@@ -17823,16 +17823,16 @@ snapshots:
     dependencies:
       real-require: 1.0.0
 
-  three-bvh-csg@0.0.19(three-mesh-bvh@0.10.1(three@0.187.0))(three@0.187.0):
+  three-bvh-csg@0.0.19(three-mesh-bvh@0.10.1(three@0.188.0))(three@0.188.0):
     dependencies:
-      three: 0.187.0
-      three-mesh-bvh: 0.10.1(three@0.187.0)
+      three: 0.188.0
+      three-mesh-bvh: 0.10.1(three@0.188.0)
 
-  three-mesh-bvh@0.10.1(three@0.187.0):
+  three-mesh-bvh@0.10.1(three@0.188.0):
     dependencies:
-      three: 0.187.0
+      three: 0.188.0
 
-  three@0.187.0: {}
+  three@0.188.0: {}
 
   through@2.3.8: {}
 
